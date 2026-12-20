@@ -388,6 +388,7 @@ int comms_control_handler(ControlPacket_t *req, uint8_t *resp) {
         heartbeat_disabled = false;
         mpu_safety_open();
         safety_heartbeat(req->param1 == 1U);
+        safety_heartbeat_mads(req->param2 == 1U);  // MADS: lateral engaged, from pandad heartbeat param2
         mpu_safety_close();
         break;
       }
